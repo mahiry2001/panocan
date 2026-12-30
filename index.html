@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panocan — Spor Salonu ve Kafelerde Yerel Dijital Ekran Reklam Ağı (Pilot)</title>
+  <meta name="description" content="İlçenizdeki bağımsız spor salonları ve 3. dalga kafelerin ekranlarında markanızı gösterin. Sıfır kurulum, kanıtlı yayın (Proof-of-Play), şeffaf 3 aylık pilot paket." />
+  <meta property="og:title" content="Panocan — Kapalı Mekân Dijital Ekran Reklam Ağı (Türkiye Pilot)" />
+  <meta property="og:description" content="45–60 dakikalık kesintisiz mekân içi görünürlük. Reklamverenler için 3 aylık şeffaf pilot paket; mekân sahipleri için ücretsiz dijital ekran yazılımı." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mahiry2001.github.io/panocan/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1EFEA;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border: #E5E3DC;
+      --border-strong: #D1CEC5;
+      --accent: #D9480F;
+      --accent-hover: #B83B0A;
+      --accent-soft: #FFF1EB;
+      --trust: #0F766E;
+      --trust-soft: #E6F6F4;
+      --dark-screen: #0B1120;
+      --dark-panel: #162033;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow-tv: 0 24px 60px -16px rgba(15, 23, 42, 0.28);
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 247, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+    .btn-trust {
+      background: var(--trust);
+      color: #FFFFFF;
+    }
+    .btn-trust:hover { background: #0B5E58; }
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .pilot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--trust-soft);
+      color: var(--trust);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .pilot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--trust);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hero h1 .accent-word { color: var(--accent); }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-item strong {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .metric-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* TV Simulator */
+    .tv-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tv-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tv-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tv-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .tv-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .tv-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--trust);
+    }
+    .tv-bezel {
+      background: #0F172A;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-tv);
+      border: 1px solid #1E293B;
+    }
+    .tv-screen {
+      background: var(--dark-screen);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      color: #F8FAFC;
+      position: relative;
+    }
+    .tv-venue-pane {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, #111B2E 0%, #0B1120 100%);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .tv-pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tv-venue-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+    .tv-clock {
+      font-size: 0.78rem;
+      color: #38BDF8;
+      font-weight: 600;
+    }
+    .tv-venue-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+    .tv-schedule {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tv-schedule li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .tv-schedule .row-title { font-weight: 600; color: #E2E8F0; }
+    .tv-schedule .row-meta { color: #94A3B8; font-size: 0.71rem; }
+    .tv-venue-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #94A3B8;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Right 30% Ad Slot */
+    .tv-ad-pane {
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(170deg, #1B2740 0%, #111827 100%);
+      position: relative;
+    }
+    .tv-ad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tv-ad-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      background: rgba(217, 72, 15, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tv-ad-slot-index {
+      font-size: 0.66rem;
+      color: #94A3B8;
+    }
+    .tv-ad-body {
+      margin: 10px 0;
+    }
+    .tv-ad-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #38BDF8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .tv-ad-headline {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .tv-ad-copy {
+      margin: 0;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: #CBD5E1;
+    }
+    .tv-qr-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 7px;
+    }
+    .qr-svg {
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .tv-qr-text strong {
+      display: block;
+      font-size: 0.7rem;
+      color: #FFFFFF;
+    }
+    .tv-qr-text span {
+      display: block;
+      font-size: 0.64rem;
+      color: #94A3B8;
+    }
+    .tv-progress-track {
+      height: 3px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .tv-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s linear;
+    }
+    .tv-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding: 0 4px;
+    }
+
+    /* Sections */
+    section.band {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.band-white { background: var(--surface); }
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 38px;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Two-Sided Value Cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .value-card.is-accent { border-top: 4px solid var(--accent); }
+    .value-card.is-trust { border-top: 4px solid var(--trust); }
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .is-accent .card-kicker { color: var(--accent); }
+    .is-trust .card-kicker { color: var(--trust); }
+    .value-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .is-accent .check-icon { background: var(--accent-soft); color: var(--accent); }
+    .is-trust .check-icon { background: var(--trust-soft); color: var(--trust); }
+
+    /* Pricing & Interactive Estimator */
+    .pricing-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .control-block label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .choice-pill {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .choice-pill strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .choice-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .choice-pill.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .est-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .est-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .est-box .est-label {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .est-box .est-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+    .est-footnote {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .offer-card {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .offer-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(217, 72, 15, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      color: #FDBA74;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .offer-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .offer-price {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+    .offer-tax {
+      font-size: 0.85rem;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+    .offer-sub {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      margin: 0 0 14px;
+    }
+    .offer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+    .offer-list li::before {
+      content: "✓";
+      color: #34D399;
+      font-weight: 800;
+      margin-right: 9px;
+    }
+    .guarantee-box {
+      background: rgba(15, 118, 110, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #CCFBF1;
+      line-height: 1.45;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Intake Form Section */
+    .intake-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .intake-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .aside-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .aside-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .role-tab {
+      border: 0;
+      background: transparent;
+      padding: 11px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .role-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.is-full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .form-note {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      max-width: 40ch;
+    }
+    .is-hidden { display: none !important; }
+
+    /* Submission Confirmation Panel */
+    .submit-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--trust-soft);
+      border: 1px solid rgba(15, 118, 110, 0.3);
+      color: #0F3D39;
+    }
+    .submit-result h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .submit-result p {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--ink); }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-tv);
+      border: 1px solid var(--border);
+    }
+    .modal-box h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .modal-box p { margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-secondary); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .split-grid, .pricing-layout, .intake-wrap, .faq-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding: 36px 0 52px; }
+    }
+    @media (max-width: 560px) {
+      .tv-screen { grid-template-columns: 1fr; aspect-ratio: auto; }
+      .tv-venue-pane { border-right: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+      .form-grid, .est-grid, .pill-group { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Panocan Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="4.5" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="2.2" />
+            <rect x="14" y="7.5" width="4.8" height="7" rx="1" fill="#D9480F" />
+            <path d="M8.5 20.5H15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>panocan</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="#nasil-calisir">Nasıl Çalışır</a>
+        <a href="#pilot-paket">Pilot Paket</a>
+        <a href="#basvuru" data-action="jump-role" data-role="venue">Mekânlar İçin</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <a href="#basvuru" class="btn btn-primary btn-sm" data-action="jump-role" data-role="advertiser">Pilot Başvurusu</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pilot-pill">
+            <span class="pilot-dot" aria-hidden="true"></span>
+            <span>Türkiye Pilot Dönemi · Tek İlçe 15–20 Seçkin Mekân</span>
+          </div>
+          <h1>İlçenizdeki spor salonu ve kafelerin ekranlarında <span class="accent-word">kesintisiz görünün.</span></h1>
+          <p class="hero-lead">
+            Sosyal medyada 1 saniyede kaydırılan reklamlar yerine, hedef kitlenizin <strong>45–60 dakika</strong> geçirdiği bağımsız spor salonu ve 3. dalga kafelerde tekrarlı marka görünürlüğü. Şeffaf pilot fiyat, kanıtlı yayın raporu ve sıfır ajans komisyonu.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#basvuru" class="btn btn-primary" data-action="jump-role" data-role="advertiser">Reklamver — 3 Aylık Pilot (15.000 TL)</a>
+            <a href="#basvuru" class="btn btn-secondary" data-action="jump-role" data-role="venue">Mekân Sahibiyim (Ücretsiz Yazılım)</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong class="mono">45–60 dk</strong>
+              <span>Ortalama mekân içi kalış süresi</span>
+            </div>
+            <div class="metric-item">
+              <strong class="mono">15 sn / döngü</strong>
+              <span>Yüksek görünürlüklü sabit slot</span>
+            </div>
+            <div class="metric-item">
+              <strong class="mono">QR + Uptime</strong>
+              <span>Canlı yayın &amp; tarama kanıtı</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE TV MOCKUP -->
+        <div class="tv-stage" aria-label="Canlı Ekran Önizleme">
+          <div class="tv-controls">
+            <div class="tv-tabs" role="tablist" aria-label="Mekân Ekran Önizleme Türü">
+              <button type="button" class="tv-tab is-active" role="tab" aria-selected="true" data-action="tv-mode" data-mode="gym">Spor Salonu TV</button>
+              <button type="button" class="tv-tab" role="tab" aria-selected="false" data-action="tv-mode" data-mode="cafe">3. Dalga Kafe TV</button>
+            </div>
+            <span class="tv-live-tag mono">
+              <span class="pilot-dot" aria-hidden="true"></span>
+              CANLI ÖNİZLEME · 70/30 BÖLÜNME
+            </span>
+          </div>
+
+          <div class="tv-bezel">
+            <div class="tv-screen">
+              <!-- Left 70%: Venue Content -->
+              <div class="tv-venue-pane" id="tvVenuePane">
+                <div>
+                  <div class="tv-pane-header">
+                    <span class="tv-venue-badge" id="tvVenueBadge">MEKÂN EKRANI · ÜCRETSİZ YAZILIM</span>
+                    <span class="tv-clock mono" id="tvClock">18:45</span>
+                  </div>
+                  <h3 class="tv-venue-title" id="tvVenueTitle">Bugünkü Grup Dersleri</h3>
+                  <ul class="tv-schedule" id="tvVenueList"></ul>
+                </div>
+                <div class="tv-venue-footer">
+                  <span id="tvVenueFooterLeft">Wi-Fi: SalonMisafir2026</span>
+                  <span class="mono">panocan player</span>
+                </div>
+              </div>
+
+              <!-- Right 30%: Rotating Ad Slot -->
+              <div class="tv-ad-pane">
+                <div class="tv-ad-top">
+                  <span class="tv-ad-label">Sponsorlu</span>
+                  <span class="tv-ad-slot-index mono" id="tvSlotIndex">SLOT 1/3</span>
+                </div>
+                <div class="tv-ad-body">
+                  <div class="tv-ad-brand" id="tvAdBrand">FİTMUTFAK İSTANBUL</div>
+                  <h4 class="tv-ad-headline" id="tvAdHeadline">Antrenman sonrası 40g proteinli sıcak öğün kapında.</h4>
+                  <p class="tv-ad-copy" id="tvAdCopy">Kadıköy ve Ataşehir'e aynı gün teslimat. İlk haftalık pakette %15 indirim.</p>
+                </div>
+                <div>
+                  <div class="tv-qr-card">
+                    <svg class="qr-svg" viewBox="0 0 25 25" aria-hidden="true">
+                      <rect x="1" y="1" width="7" height="7" fill="#0F172A" />
+                      <rect x="2.5" y="2.5" width="4" height="4" fill="#FFFFFF" />
+                      <rect x="3.5" y="3.5" width="2" height="2" fill="#0F172A" />
+                      <rect x="17" y="1" width="7" height="7" fill="#0F172A" />
+                      <rect x="18.5" y="2.5" width="4" height="4" fill="#FFFFFF" />
+                      <rect x="19.5" y="3.5" width="2" height="2" fill="#0F172A" />
+                      <rect x="1" y="17" width="7" height="7" fill="#0F172A" />
+                      <rect x="2.5" y="18.5" width="4" height="4" fill="#FFFFFF" />
+                      <rect x="3.5" y="19.5" width="2" height="2" fill="#0F172A" />
+                      <rect x="10" y="2" width="2" height="2" fill="#0F172A" />
+                      <rect x="13" y="4" width="2" height="4" fill="#0F172A" />
+                      <rect x="10" y="9" width="5" height="2" fill="#0F172A" />
+                      <rect x="17" y="10" width="3" height="3" fill="#0F172A" />
+                      <rect x="21" y="11" width="3" height="2" fill="#0F172A" />
+                      <rect x="10" y="14" width="3" height="5" fill="#0F172A" />
+                      <rect x="15" y="15" width="4" height="2" fill="#0F172A" />
+                      <rect x="20" y="16" width="4" height="4" fill="#0F172A" />
+                      <rect x="14" y="20" width="4" height="4" fill="#0F172A" />
+                    </svg>
+                    <div class="tv-qr-text">
+                      <strong id="tvAdQrTitle">Kodu Tara · %15 İndirim</strong>
+                      <span id="tvAdQrSub">Ölçülebilir kampanya takibi</span>
+                    </div>
+                  </div>
+                  <div class="tv-progress-track">
+                    <div class="tv-progress-fill" id="tvProgressFill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tv-caption">
+            <span>Mekânın mevcut TV'sinde %70 kendi içeriği + %30 onaylı reklam alanı.</span>
+            <span class="mono">Örnek simülasyon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-SIDED VALUE -->
+    <section class="band band-white" id="nasil-calisir">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">İki Taraf İçin Net Değer</div>
+          <h2>Karmaşık ajans süreçleri yok. İki tarafa da ölçülebilir fayda.</h2>
+          <p>Panocan, duvar delip yeni donanım satmaya çalışmaz; seçkin spor salonları ve kafelerin mevcut ekranlarını akıllı bilgi ve yerel reklam ağına dönüştürür.</p>
+        </div>
+
+        <div class="split-grid">
+          <article class="value-card is-accent">
+            <div>
+              <div class="card-kicker">Reklamverenler İçin</div>
+              <h3>İlçe yoğunluğunda tekrarlı dikkat, net fiyat.</h3>
+              <ul class="check-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Yüksek frekanslı temas:</strong> Bir spor salonu üyesi haftada ortalama 3–4 kez aynı ekrana 45–60 dakika maruz kalır.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Tek ilçe kümesi (dağınık değil):</strong> 5 şehirde 3'er ekran yerine, seçilen tek ilçede 15–20 seçkin mekânda yoğun yerel bilinirlik.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Kanıtlı yayın (Proof-of-Play):</strong> Cihaz canlılık sinyali (heartbeat) ile haftalık ekran çalışma raporu + kampanyaya özel QR tarama takibi.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Mevzuat temizliği:</strong> Tüm içerikler yayın öncesi 6502 sayılı Kanun ve Reklam Kurulu kurallarına göre kontrol edilir.</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#basvuru" class="btn btn-primary" data-action="jump-role" data-role="advertiser">Pilot Reklam Kontenjanı Ayır</a>
+          </article>
+
+          <article class="value-card is-trust">
+            <div>
+              <div class="card-kicker">Mekân Sahipleri İçin</div>
+              <h3>Mevcut TV'niz için ücretsiz dijital pano + sıfır masraf.</h3>
+              <ul class="check-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Yeni TV veya duvar delme yok:</strong> Mevcut Smart TV uygulamanız veya tarafımızca sağlanan mini oynatıcı ile 10 dakikada kurulur.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Ekranın %70'i sizin:</strong> Grup ders saatleri, dijital menü, Wi-Fi QR ve kendi kampanyalarınızı telefonunuzdan anlık güncelleyin.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>Kategori koruması:</strong> Spor salonunuzda başka spor salonu, kafenizde başka kafe reklamı kesinlikle yayınlanmaz.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span><strong>İsterseniz tek tuşla çıkış:</strong> Pilot dönemde uzun vadeli bağlayıcı taahhüt veya cayma bedeli yoktur.</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#basvuru" class="btn btn-trust" data-action="jump-role" data-role="venue">Mekânım İçin Ücretsiz Pilot Başvurusu</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & INTERACTIVE PILOT CALCULATOR -->
+    <section class="band" id="pilot-paket">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Şeffaf Pilot Fiyatlandırma</div>
+          <h2>Teklif beklemek yok. Pilot maliyetini ve tahmini erişimi şimdi görün.</h2>
+          <p>İlk ilçe pilotumuzda yalnızca <strong>6 marka kontenjanı</strong> açıyoruz (döngü kalabalıklaşmaz, her reklam 2 dakikada bir ekrana gelir).</p>
+        </div>
+
+        <div class="pricing-layout">
+          <div class="calc-card">
+            <div class="control-block">
+              <label>Paket Süresi Seçin</label>
+              <div class="pill-group">
+                <button type="button" class="choice-pill is-selected" data-action="plan-select" data-plan="pilot3m">
+                  <strong>3 Aylık Pilot (Önerilen)</strong>
+                  <span class="mono">15.000 TL + KDV · 5.000 TL/ay</span>
+                </button>
+                <button type="button" class="choice-pill" data-action="plan-select" data-plan="trial1m">
+                  <strong>1 Aylık Deneme</strong>
+                  <span class="mono">6.500 TL + KDV · Tek ay</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label for="venueRange">
+                <span>Hedef İlçe Mekân Sayısı</span>
+                <span class="mono" id="venueCountLabel">15 Mekân</span>
+              </label>
+              <input id="venueRange" type="range" min="15" max="25" step="5" value="15" />
+              <div class="range-labels mono">
+                <span>15 Mekân (Baz Pilot)</span>
+                <span>20 Mekân</span>
+                <span>25 Mekân</span>
+              </div>
+            </div>
+
+            <div class="est-grid">
+              <div class="est-box">
+                <span class="est-label">Aylık Tahmini Giriş*</span>
+                <span class="est-val mono" id="estVisits">~58.500</span>
+              </div>
+              <div class="est-box">
+                <span class="est-label">Aylık Eşdeğer Bütçe</span>
+                <span class="est-val mono" id="estMonthly">5.000 TL</span>
+              </div>
+              <div class="est-box">
+                <span class="est-label">Efektif 1.000 Giriş (CPM)*</span>
+                <span class="est-val mono" id="estCpm">~85 TL</span>
+              </div>
+            </div>
+
+            <p class="est-footnote">
+              *Tahmini giriş hesabı: Orta ölçekli bağımsız spor salonu/kafe başına günlük ortalama 130 müşteri ziyareti × 30 gün varsayımına dayanır. Gerçek mekân listesi ve günlük trafik aralıkları sözleşme öncesi paylaşılır.
+            </p>
+          </div>
+
+          <aside class="offer-card">
+            <div>
+              <span class="offer-badge" id="offerBadge">Kurucu Pilot Kontenjanı · 6 Marka Sınırı</span>
+              <div class="offer-price-line">
+                <span class="offer-price mono" id="offerTotal">15.000 TL</span>
+                <span class="offer-tax">+ KDV</span>
+              </div>
+              <p class="offer-sub" id="offerSub">3 aylık peşin pilot · Seçilen tek ilçede 15+ aktif mekân ekranı</p>
+              <ul class="offer-list">
+                <li>Her mekânda 2 dakikalık döngüde 15 sn sabit görünürlük</li>
+                <li>Kampanyaya özel QR kod + tarama analiz bağlantısı</li>
+                <li>Haftalık ekran açık kalma (Proof-of-Play uptime) raporu</li>
+                <li>Ekran formatına uygun ücretsiz görsel/metin uyarlama</li>
+                <li>Aynı sektörde en fazla 1 marka (kategori önceliği)</li>
+              </ul>
+            </div>
+
+            <div class="guarantee-box">
+              <strong>Sıfır Risk Ön Kayıt Kuralı:</strong> Seçtiğiniz ilçede en az 15 aktif ekran kurulup yayına hazır hâle gelmeden ödeme alınmaz. Ön kayıt yalnızca kurucu pilot fiyatını ve sektör kontenjanını kilitler.
+            </div>
+
+            <a href="#basvuru" class="btn btn-primary" data-action="jump-role" data-role="advertiser">Bu Paketi Ön Kayıtla Kilitle</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 STEPS -->
+    <section class="band band-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Süreç</div>
+          <h2>48 saatte planlama, şeffaf yayın takibi.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num mono">01</span>
+            <h3>İlçe &amp; Mekân Listesi Onayı</h3>
+            <p>Başvurunuz sonrası seçtiğiniz ilçedeki aktif spor salonu ve kafe listesini harita ve profil özetiyle paylaşıyoruz.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">02</span>
+            <h3>Kreatif &amp; 6502 Uyum Kontrolü</h3>
+            <p>Görsel veya 15 sn videonuzu ekran formatına uyarlıyor, özel QR kodunuzu yerleştirip mevzuat kontrolünü 24 saatte tamamlıyoruz.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">03</span>
+            <h3>Canlı Yayın &amp; Haftalık Rapor</h3>
+            <p>Kampanyanız tüm seçili ekranlarda aynı anda yayına girer. Her hafta ekran uptime oranı ve QR tarama özetini alırsınız.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL ROLE APPLICATION FORM -->
+    <section class="band" id="basvuru">
+      <div class="container intake-wrap">
+        <div class="intake-aside">
+          <div class="eyebrow">Pilot Başvurusu</div>
+          <h2 style="margin:0; font-size:1.85rem; line-height:1.18; letter-spacing:-0.03em;">1 dakikada ön kayıt bırakın, aynı gün dönüş yapalım.</h2>
+          <p style="margin:0; color:var(--ink-secondary); font-size:0.95rem;">
+            Şu anda ilk ilçe kümesini oluşturuyoruz. Hem reklamveren hem de mekân başvuruları doğrudan kurucu ekip tarafından değerlendirilir.
+          </p>
+
+          <div class="aside-box">
+            <h4>Hangi mekânlar pilot kapsamındadır?</h4>
+            <p>Bağımsız fitness/spor salonları, butik pilates/CrossFit stüdyoları, 3. dalga kafeler, üst segment kuaför/berberler ve bekleme salonu TV'si bulunan kurumsal işletmeler. <em>(Geleneksel kahvehaneler pilot kapsamında değildir.)</em></p>
+          </div>
+
+          <div class="aside-box">
+            <h4>Doğrudan iletişim</h4>
+            <p>Pilot başvurusu ve sorularınız için doğrudan <a href="https://wa.me/905322319022?text=Merhaba%2C%20Panocan%20Kad%C4%B1k%C3%B6y%20pilot%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" style="color:var(--trust); font-weight:700;">WhatsApp (+90 532 231 90 22)</a> hattımızdan veya yandaki formdan ulaşabilirsiniz.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="role-tabs" role="tablist" aria-label="Başvuru Türü">
+            <button type="button" class="role-tab is-active" role="tab" aria-selected="true" data-action="form-role" data-role="advertiser">Reklam Vermek İstiyorum</button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" data-action="form-role" data-role="venue">Mekânımı Eklemek İstiyorum</button>
+          </div>
+
+          <form id="pilotForm" novalidate>
+            <input type="hidden" id="formRoleInput" name="role" value="advertiser" />
+
+            <!-- Advertiser-specific fields -->
+            <div class="form-grid" id="advertiserFields">
+              <div class="field">
+                <label for="advBrand">Firma / Marka Adı *</label>
+                <input id="advBrand" name="brand" type="text" placeholder="Örn. FitMutfak / X Spor Mağazası" required />
+              </div>
+              <div class="field">
+                <label for="advSector">Sektör *</label>
+                <select id="advSector" name="sector" required>
+                  <option value="">Seçiniz</option>
+                  <option value="Gıda / Sağlıklı Yemek / Kafe">Gıda / Sağlıklı Yemek / Kafe</option>
+                  <option value="Spor Giyim / Ekipman / Perakende">Spor Giyim / Ekipman / Perakende</option>
+                  <option value="Eğitim / Dil / Kurs">Eğitim / Dil / Kurs</option>
+                  <option value="Finans / Sigorta / Otomotiv">Finans / Sigorta / Otomotiv</option>
+                  <option value="Emlak / Yerel Hizmet">Emlak / Yerel Hizmet</option>
+                  <option value="Medya Ajansı / Diğer">Medya Ajansı / Diğer</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="advPlan">İlgilendiğiniz Pilot Seçeneği *</label>
+                <select id="advPlan" name="plan" required>
+                  <option value="3 Aylık Peşin Pilot (15.000 TL + KDV)">3 Aylık Peşin Pilot (15.000 TL + KDV)</option>
+                  <option value="1 Aylık Deneme (6.500 TL + KDV)">1 Aylık Deneme (6.500 TL + KDV)</option>
+                  <option value="Özel Paket / Çoklu İlçe Görüşmesi">Özel Paket / Çoklu İlçe Görüşmesi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="advDistrict">Hedef Şehir / İlçe *</label>
+                <input id="advDistrict" name="district" type="text" placeholder="Örn. İstanbul / Kadıköy - Ataşehir" required />
+              </div>
+            </div>
+
+            <!-- Venue-specific fields -->
+            <div class="form-grid is-hidden" id="venueFields">
+              <div class="field">
+                <label for="venName">Mekân Adı *</label>
+                <input id="venName" name="venueName" type="text" placeholder="Örn. Moda Athletic / Roastery Kafe" />
+              </div>
+              <div class="field">
+                <label for="venType">Mekân Türü *</label>
+                <select id="venType" name="venueType">
+                  <option value="">Seçiniz</option>
+                  <option value="Bağımsız Spor Salonu / Fitness">Bağımsız Spor Salonu / Fitness</option>
+                  <option value="Pilates / CrossFit / Stüdyo">Pilates / CrossFit / Stüdyo</option>
+                  <option value="3. Dalga Kafe / Kahveci">3. Dalga Kafe / Kahveci</option>
+                  <option value="Üst Segment Berber / Kuaför">Üst Segment Berber / Kuaför</option>
+                  <option value="Oto Servis / Bekleme Salonu">Oto Servis / Bekleme Salonu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="venDistrict">Şehir / İlçe *</label>
+                <input id="venDistrict" name="venueDistrict" type="text" placeholder="Örn. İstanbul / Beşiktaş" />
+              </div>
+              <div class="field">
+                <label for="venTvCount">Mevcut TV / Ekran Sayısı *</label>
+                <select id="venTvCount" name="tvCount">
+                  <option value="1 Ekran">1 Ekran (Mevcut TV)</option>
+                  <option value="2-3 Ekran">2–3 Ekran</option>
+                  <option value="4+ Ekran">4+ Ekran</option>
+                  <option value="Henüz TV yok">Henüz TV yok</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Shared Contact Fields -->
+            <div class="form-grid" style="margin-top:14px;">
+              <div class="field">
+                <label for="contactName">Ad Soyad *</label>
+                <input id="contactName" name="name" type="text" placeholder="Adınız Soyadınız" required />
+              </div>
+              <div class="field">
+                <label for="contactPhone">Telefon / WhatsApp *</label>
+                <input id="contactPhone" name="phone" type="tel" placeholder="05XX XXX XX XX" required />
+              </div>
+              <div class="field is-full">
+                <label for="contactNote">Kısa Not (Opsiyonel)</label>
+                <textarea id="contactNote" name="note" placeholder="Kampanya tarihiniz, hedef kitleniz veya mekânınızın günlük ortalama ziyaretçi sayısı..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <span class="form-note">Ön kayıt bağlayıcı ödeme oluşturmaz. Bilgileriniz yalnızca pilot görüşmesi için kullanılır (<button type="button" class="link-btn" data-action="open-kvkk">KVKK özeti</button>).</span>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Pilot Ön Kaydını Gönder</button>
+            </div>
+          </form>
+
+          <div class="submit-result is-hidden" id="submitResult" role="status" aria-live="polite">
+            <h4 id="resultTitle">Başvurunuz hazırlandı.</h4>
+            <p id="resultMessage"></p>
+            <div class="result-actions">
+              <a id="waSendBtn" class="btn btn-trust btn-sm is-hidden" target="_blank" rel="noopener noreferrer">WhatsApp ile Anında İlet</a>
+              <a id="mailSendBtn" class="btn btn-secondary btn-sm">E-posta ile Gönder</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="copy-summary">Özeti Kopyala</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band band-white" id="sss">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Sık Sorulan Sorular</div>
+          <h2>Net sorulara net cevaplar.</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Mekânımda rakip işletmenin reklamı çıkar mı?</h3>
+            <p>Hayır. Kategori münhasırlığı uygulanır: Bir spor salonunda başka bir spor salonunun, bir kafede başka bir kafenin reklamı yayınlanmaz.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Hangi sektörlerin reklamları kabul edilmez?</h3>
+            <p>6502 sayılı Kanun ve Ticaret Bakanlığı Reklam Kurulu mevzuatına aykırı içerikler (alkol, tütün, yasa dışı bahis, onaysız sağlık/takviye gıda beyanları ve yanıltıcı klinik reklamları) kesinlikle yayınlanmaz.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Ekranın gerçekten açık kaldığını nasıl doğruluyorsunuz?</h3>
+            <p>Panocan oynatıcısı 5 dakikada bir sunucuya çevrimiçi sinyal (heartbeat) gönderir. Çevrimdışı kalan ekranlar için telafi gösterimi uygulanır ve her hafta uptime + QR tarama raporu iletilir.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Ödeme ne zaman ve nasıl alınır?</h3>
+            <p>Ön kayıt ücretsizdir. Seçtiğiniz ilçede en az 15 pilot mekân kesinleşip yayın takviminiz onaylandığında faturalı (e-Fatura/e-Arşiv) olarak tahsilat yapılır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>panocan.com</strong> · Türkiye Kapalı Mekân Dijital Ekran Ağı (Pilot)</div>
+      <div class="footer-links">
+        <a href="https://wa.me/905322319022" target="_blank" rel="noopener noreferrer">WhatsApp: +90 532 231 90 22</a>
+        <button type="button" class="link-btn" data-action="open-kvkk">KVKK Aydınlatma Özeti</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KVKK Modal -->
+  <div class="modal-backdrop is-hidden" id="kvkkModal" role="dialog" aria-modal="true" aria-labelledby="kvkkTitle">
+    <div class="modal-box">
+      <h3 id="kvkkTitle">KVKK Aydınlatma Özeti (Pilot Dönemi)</h3>
+      <p><strong>panocan.com</strong> üzerinden paylaştığınız iletişim ve işletme bilgileri (ad-soyad, telefon, işletme/ilçe bilgisi) yalnızca pilot reklam veya mekân iş birliği talebinize dönüş yapmak amacıyla işlenir; üçüncü taraf veri simsarlarıyla paylaşılmaz veya satılmaz.</p>
+      <p>Panocan ekranlarında kamera, yüz tanıma veya kişisel izleyici profillemesi <strong>kullanılmaz</strong>. Ölçümleme yalnızca anonim cihaz çalışma süresi (uptime) ve isteğe bağlı QR kod tarama sayısı üzerinden yapılır.</p>
+      <p>Verilerinizin silinmesi için her zaman <a href="https://wa.me/905322319022?text=KVKK%20veri%20silme%20talebi" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">+90 532 231 90 22 (WhatsApp)</a> üzerinden talebinizi iletebilirsiniz.</p>
+      <button type="button" class="btn btn-primary btn-sm" data-action="close-kvkk">Kapat</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // YAYINA ALMADAN ÖNCE YAPILACAK TEK AYAR (2 ALAN)
+      // 1) whatsappNumber: '905XXXXXXXXX' formatında (başında + olmadan)
+      // 2) webhookUrl: Formspree / Web3Forms / Google Apps Script URL'si
+      //    (Boş bırakılırsa form yine çalışır; WhatsApp + E-posta + Kopyala açılır)
+      // ============================================================
+      const PANOCAN_CONFIG = {
+        whatsappNumber: '905322319022',
+        contactEmail: '',
+        webhookUrl: ''
+      };
+
+      const VENUE_SCENES = {
+        gym: {
+          badge: 'SPOR SALONU EKRANI · %70 MEKÂN ALANI',
+          title: 'Bugünkü Grup Dersleri',
+          footer: 'Wi-Fi: SalonMisafir · Üyelik yenilemede %10 erken avantaj',
+          rows: [
+            { title: 'Reformer Pilates (Stüdyo A)', meta: '18:30 · 2 boş yer' },
+            { title: 'Spinning & Kardiyo', meta: '19:15 · Dolmak üzere' },
+            { title: 'Fonksiyonel HIIT', meta: '20:00 · Eğitmen: Emre K.' },
+            { title: 'Esneme & Mobilite', meta: '20:45 · Açık katılım' }
+          ]
+        },
+        cafe: {
+          badge: '3. DALGA KAFE EKRANI · %70 MENÜ ALANI',
+          title: 'Günün Kavrumları & Menü',
+          footer: 'Wi-Fi: RoasteryMisafir · Kendi termosunla gelene -15 TL',
+          rows: [
+            { title: 'Flat White (Etiyopya Yirgacheffe)', meta: '145 TL' },
+            { title: 'V60 Pour Over (Kolombiya)', meta: '165 TL' },
+            { title: 'Cold Brew Tonic', meta: '155 TL' },
+            { title: 'San Sebastian + Filtre Kahve', meta: '260 TL' }
+          ]
+        }
+      };
+
+      const AD_SLOTS = [
+        {
+          brand: 'FİTMUTFAK İSTANBUL',
+          headline: 'Antrenman sonrası 40g proteinli sıcak öğün kapında.',
+          copy: 'Kadıköy ve Ataşehir’e aynı gün taze teslimat. İlk haftalık pakette %15 indirim.',
+          qrTitle: 'Kodu Tara · %15 İndirim',
+          qrSub: 'QR ile ölçülebilir kampanya'
+        },
+        {
+          brand: 'KADIKÖY KOŞU & SPOR',
+          headline: 'Yeni sezon koşu ayakkabılarında ayak analizi ücretsiz.',
+          copy: 'Bağdat Caddesi mağazamızda tüm sezon ürünlerinde pilot kuponla 500 TL indirim.',
+          qrTitle: 'Kodu Tara · 500 TL Kupon',
+          qrSub: 'Mağaza içi anında geçerli'
+        },
+        {
+          brand: 'MODA FİZYO & MOBİLİTE',
+          headline: 'Spor sonrası sakatlanma önleyici duruş ve mobilite seansı.',
+          copy: 'Randevu ve bilgi almak için QR kodu okutun. Hafta içi akşam seansları açık.',
+          qrTitle: 'Kodu Tara · Bilgi & Randevu',
+          qrSub: '6502 uyumlu bilgilendirme'
+        }
+      ];
+
+      let currentTvMode = 'gym';
+      let currentAdIdx = 0;
+      let progressPct = 0;
+      let selectedPlan = 'pilot3m';
+      let lastSummaryText = '';
+
+      function renderVenueScene(mode) {
+        const scene = VENUE_SCENES[mode] || VENUE_SCENES.gym;
+        currentTvMode = mode;
+        document.getElementById('tvVenueBadge').textContent = scene.badge;
+        document.getElementById('tvVenueTitle').textContent = scene.title;
+        document.getElementById('tvVenueFooterLeft').textContent = scene.footer;
+
+        const listEl = document.getElementById('tvVenueList');
+        listEl.innerHTML = '';
+        scene.rows.forEach(function (row) {
+          const li = document.createElement('li');
+          const s1 = document.createElement('span');
+          s1.className = 'row-title';
+          s1.textContent = row.title;
+          const s2 = document.createElement('span');
+          s2.className = 'row-meta mono';
+          s2.textContent = row.meta;
+          li.appendChild(s1);
+          li.appendChild(s2);
+          listEl.appendChild(li);
+        });
+
+        document.querySelectorAll('[data-action="tv-mode"]').forEach(function (btn) {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function renderAdSlot(idx) {
+        const ad = AD_SLOTS[idx % AD_SLOTS.length];
+        document.getElementById('tvSlotIndex').textContent = 'SLOT ' + ((idx % AD_SLOTS.length) + 1) + '/' + AD_SLOTS.length;
+        document.getElementById('tvAdBrand').textContent = ad.brand;
+        document.getElementById('tvAdHeadline').textContent = ad.headline;
+        document.getElementById('tvAdCopy').textContent = ad.copy;
+        document.getElementById('tvAdQrTitle').textContent = ad.qrTitle;
+        document.getElementById('tvAdQrSub').textContent = ad.qrSub;
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('tvClock').textContent = hh + ':' + mm;
+      }
+
+      function formatTL(num) {
+        return new Intl.NumberFormat('tr-TR').format(Math.round(num)) + ' TL';
+      }
+
+      function updateEstimator() {
+        const venues = Number(document.getElementById('venueRange').value) || 15;
+        document.getElementById('venueCountLabel').textContent = venues + ' Mekân';
+
+        // Baz 15 mekân: 3 ay 15.000 TL (5.000/ay), 1 ay 6.500 TL. Ek her 5 mekân +%25 ölçek.
+        const scale = 1 + ((venues - 15) / 5) * 0.25;
+        const isPilot3m = selectedPlan === 'pilot3m';
+        const total = Math.round((isPilot3m ? 15000 : 6500) * scale / 250) * 250;
+        const monthly = isPilot3m ? Math.round(total / 3) : total;
+        const estVisits = venues * 130 * 30;
+        const cpm = (monthly / estVisits) * 1000;
+
+        document.getElementById('estVisits').textContent = '~' + new Intl.NumberFormat('tr-TR').format(estVisits);
+        document.getElementById('estMonthly').textContent = formatTL(monthly);
+        document.getElementById('estCpm').textContent = '~' + Math.round(cpm) + ' TL';
+        document.getElementById('offerTotal').textContent = formatTL(total);
+        document.getElementById('offerSub').textContent = (isPilot3m ? '3 aylık peşin pilot' : '1 aylık deneme paketi') + ' · Seçilen tek ilçede ' + venues + ' aktif mekân ekranı';
+
+        const advPlanSelect = document.getElementById('advPlan');
+        if (advPlanSelect) {
+          advPlanSelect.selectedIndex = isPilot3m ? 0 : 1;
+        }
+      }
+
+      function setFormRole(role) {
+        const isAdv = role === 'advertiser';
+        document.getElementById('formRoleInput').value = role;
+        document.getElementById('advertiserFields').classList.toggle('is-hidden', !isAdv);
+        document.getElementById('venueFields').classList.toggle('is-hidden', isAdv);
+
+        document.getElementById('advBrand').required = isAdv;
+        document.getElementById('advSector').required = isAdv;
+        document.getElementById('advDistrict').required = isAdv;
+
+        document.getElementById('venName').required = !isAdv;
+        document.getElementById('venType').required = !isAdv;
+        document.getElementById('venDistrict').required = !isAdv;
+
+        document.getElementById('submitBtn').textContent = isAdv
+          ? 'Reklamveren Ön Kaydını Gönder'
+          : 'Mekân Pilot Başvurusunu Gönder';
+
+        document.querySelectorAll('[data-action="form-role"]').forEach(function (btn) {
+          const active = btn.getAttribute('data-role') === role;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function buildSummary(data) {
+        if (data.role === 'advertiser') {
+          return [
+            'PANOCAN — REKLAMVEREN PİLOT ÖN KAYDI',
+            'Firma/Marka: ' + data.brand,
+            'Sektör: ' + data.sector,
+            'Paket: ' + data.plan,
+            'Hedef İlçe: ' + data.district,
+            'Yetkili: ' + data.name,
+            'Telefon: ' + data.phone,
+            data.note ? ('Not: ' + data.note) : ''
+          ].filter(Boolean).join('\n');
+        }
+        return [
+          'PANOCAN — MEKÂN PİLOT BAŞVURUSU',
+          'Mekân Adı: ' + data.venueName,
+          'Mekân Türü: ' + data.venueType,
+          'Şehir/İlçe: ' + data.venueDistrict,
+          'Mevcut TV: ' + data.tvCount,
+          'Yetkili: ' + data.name,
+          'Telefon: ' + data.phone,
+          data.note ? ('Not: ' + data.note) : ''
+        ].filter(Boolean).join('\n');
+      }
+
+      document.addEventListener('click', function (ev) {
+        const target = ev.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+
+        if (action === 'tv-mode') {
+          renderVenueScene(target.getAttribute('data-mode'));
+        } else if (action === 'plan-select') {
+          selectedPlan = target.getAttribute('data-plan');
+          document.querySelectorAll('[data-action="plan-select"]').forEach(function (b) {
+            b.classList.toggle('is-selected', b.getAttribute('data-plan') === selectedPlan);
+          });
+          updateEstimator();
+        } else if (action === 'form-role') {
+          setFormRole(target.getAttribute('data-role'));
+        } else if (action === 'jump-role') {
+          setFormRole(target.getAttribute('data-role'));
+        } else if (action === 'open-kvkk') {
+          document.getElementById('kvkkModal').classList.remove('is-hidden');
+        } else if (action === 'close-kvkk') {
+          document.getElementById('kvkkModal').classList.add('is-hidden');
+        } else if (action === 'copy-summary') {
+          if (navigator.clipboard && lastSummaryText) {
+            navigator.clipboard.writeText(lastSummaryText).then(function () {
+              target.textContent = 'Kopyalandı ✓';
+              setTimeout(function () { target.textContent = 'Özeti Kopyala'; }, 1800);
+            });
+          }
+        }
+      });
+
+      document.getElementById('kvkkModal').addEventListener('click', function (ev) {
+        if (ev.target === this) this.classList.add('is-hidden');
+      });
+
+      document.getElementById('venueRange').addEventListener('input', updateEstimator);
+
+      document.getElementById('pilotForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const form = ev.currentTarget;
+        if (!form.reportValidity()) return;
+
+        const fd = new FormData(form);
+        const payload = {
+          role: fd.get('role') || 'advertiser',
+          brand: (fd.get('brand') || '').toString().trim(),
+          sector: (fd.get('sector') || '').toString().trim(),
+          plan: (fd.get('plan') || '').toString().trim(),
+          district: (fd.get('district') || '').toString().trim(),
+          venueName: (fd.get('venueName') || '').toString().trim(),
+          venueType: (fd.get('venueType') || '').toString().trim(),
+          venueDistrict: (fd.get('venueDistrict') || '').toString().trim(),
+          tvCount: (fd.get('tvCount') || '').toString().trim(),
+          name: (fd.get('name') || '').toString().trim(),
+          phone: (fd.get('phone') || '').toString().trim(),
+          note: (fd.get('note') || '').toString().trim(),
+          submittedAt: new Date().toISOString()
+        };
+
+        lastSummaryText = buildSummary(payload);
+        const resultEl = document.getElementById('submitResult');
+        const titleEl = document.getElementById('resultTitle');
+        const msgEl = document.getElementById('resultMessage');
+        const waBtn = document.getElementById('waSendBtn');
+        const mailBtn = document.getElementById('mailSendBtn');
+
+        const encoded = encodeURIComponent(lastSummaryText);
+        const subject = encodeURIComponent(
+          payload.role === 'advertiser'
+            ? 'Panocan Pilot Reklam Ön Kaydı — ' + payload.brand
+            : 'Panocan Mekân Pilot Başvurusu — ' + payload.venueName
+        );
+        if (PANOCAN_CONFIG.contactEmail) {
+          mailBtn.href = 'mailto:' + PANOCAN_CONFIG.contactEmail + '?subject=' + subject + '&body=' + encoded;
+          mailBtn.classList.remove('is-hidden');
+        } else {
+          mailBtn.classList.add('is-hidden');
+        }
+
+        if (PANOCAN_CONFIG.whatsappNumber) {
+          waBtn.href = 'https://wa.me/' + PANOCAN_CONFIG.whatsappNumber.replace(/\D/g, '') + '?text=' + encoded;
+          waBtn.classList.remove('is-hidden');
+        } else {
+          waBtn.classList.add('is-hidden');
+        }
+
+        if (PANOCAN_CONFIG.webhookUrl) {
+          const btn = document.getElementById('submitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Gönderiliyor...';
+          fetch(PANOCAN_CONFIG.webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            titleEl.textContent = 'Ön kaydınız alındı ✓';
+            msgEl.textContent = 'Bilgileriniz ekibimize ulaştı. Aynı gün içinde telefon veya WhatsApp üzerinden dönüş yapacağız.';
+            resultEl.classList.remove('is-hidden');
+            form.reset();
+            setFormRole(payload.role);
+          }).catch(function () {
+            titleEl.textContent = 'Başvuru özetiniz hazırlandı';
+            msgEl.textContent = 'Otomatik gönderim sırasında geçici bir bağlantı hatası oluştu. Aşağıdaki butonla tek tıkla iletebilirsiniz:';
+            resultEl.classList.remove('is-hidden');
+          }).finally(function () {
+            btn.disabled = false;
+            setFormRole(payload.role);
+          });
+        } else {
+          titleEl.textContent = 'Başvuru özetiniz hazırlandı ✓';
+          msgEl.textContent = 'Aşağıdaki WhatsApp butonuna tıklayarak ön kaydınızı tek dokunuşla kurucu ekibe iletebilirsiniz.';
+          resultEl.classList.remove('is-hidden');
+        }
+      });
+
+      // Init
+      renderVenueScene('gym');
+      renderAdSlot(0);
+      updateClock();
+      updateEstimator();
+      setFormRole('advertiser');
+
+      setInterval(updateClock, 30000);
+      setInterval(function () {
+        progressPct += 5;
+        if (progressPct >= 100) {
+          progressPct = 0;
+          currentAdIdx = (currentAdIdx + 1) % AD_SLOTS.length;
+          renderAdSlot(currentAdIdx);
+        }
+        document.getElementById('tvProgressFill').style.width = progressPct + '%';
+      }, 220);
+    })();
+  </script>
+</body>
+</html>
